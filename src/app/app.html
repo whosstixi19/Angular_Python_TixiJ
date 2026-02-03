@@ -1,0 +1,70 @@
+<div class="container">
+  <h1>Matricula Vehicular</h1>
+
+  <!-- Sección de Vehiculos -->
+  <div class="section">
+    <h2>Vehiculos</h2>
+    <div class="form-container">
+      <h3>{{ editingPlaca ? 'Editar Vehiculo' : 'Agregar Nuevo Vehiculo' }}</h3>
+      <form [formGroup]="vehiculoForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="placa">Placa:</label>
+          <input id="placa" formControlName="placa" placeholder="Placa">
+        </div>
+        <div class="form-group">
+          <label for="propietario">Propietario:</label>
+          <input id="propietario" formControlName="propietario" placeholder="Nombre completo">
+        </div>
+        <div class="form-group">
+          <label for="marca">Marca:</label>
+          <input id="marca" formControlName="marca" placeholder="Marca">
+        </div>
+        <div class="form-group">
+          <label for="fabricacion">Fabricación:</label>
+          <input id="fabricacion" formControlName="fabricacion" placeholder="Año de fabricación">
+        </div>
+        <div class="form-group">
+          <label for="valor_comercial">Valor Comercial:</label>
+          <input id="valor_comercial" formControlName="valor_comercial" placeholder="Valor comercial">
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" [disabled]="vehiculoForm.invalid">{{ editingPlaca ? 'Actualizar' : 'Crear' }}</button>
+          <button type="button" (click)="resetForm()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="table-container">
+      <h3>Listado de Vehiculos</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Placa</th>
+            <th>Propietario</th>
+            <th>Marca</th>
+            <th>Fabricación</th>
+            <th>Valor Comercial</th>
+            <!-- <th>Impuesto</th> -->
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let vehiculo of vehiculos">
+            <td>{{ vehiculo.placa }}</td>
+            <td>{{ vehiculo.propietario }}</td>
+            <td>{{ vehiculo.marca }}</td>
+            <td>{{ vehiculo.fabricacion }}</td>
+            <td>{{ vehiculo.valor_comercial }}</td>
+            <!-- <td>{{ vehiculo.impuesto }}</td> -->
+            <td class="actions"> 
+              <button (click)="editVehiculo(vehiculo)">Editar</button>
+              <button (click)="deleteVehiculo(vehiculo.placa)" class="delete">Eliminar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>
