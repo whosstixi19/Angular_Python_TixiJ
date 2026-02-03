@@ -29,7 +29,7 @@ export class App implements OnInit {
       marca:['', Validators.required],
       fabricacion:['', Validators.required],
       valor_comercial:['', Validators.required],
-      impuesto:['']
+      impuesto:[]
     })
   }
 
@@ -51,8 +51,8 @@ export class App implements OnInit {
           propietario: this.vehiculoForm.value.propietario,
           marca: this.vehiculoForm.value.marca,
           fabricacion: this.vehiculoForm.value.fabricacion,
-          valor_comercial: this.vehiculoForm.value.valor_comercial
-          // impuesto: this.vehiculoForm.value.impuesto
+          valor_comercial: this.vehiculoForm.value.valor_comercial,
+          impuesto: this.vehiculoForm.value.impuesto
 
         };
         this.vehiculoService.updateVehiculo(vehiculo).subscribe(()=>{
@@ -75,8 +75,8 @@ export class App implements OnInit {
       propietario: vehiculo.propietario,
       marca: vehiculo.marca,
       fabricacion: vehiculo.fabricacion,
-      valor_comercial: vehiculo.valor_comercial
-      // impuesto: vehiculo.impuesto
+      valor_comercial: vehiculo.valor_comercial,  
+      impuesto: vehiculo.impuesto
     });
     this.vehiculoForm.get('placa')?.disable(); 
   }

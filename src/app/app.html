@@ -45,7 +45,7 @@
             <th>Marca</th>
             <th>Fabricación</th>
             <th>Valor Comercial</th>
-            <!-- <th>Impuesto</th> -->
+            <th>Impuesto</th>
             <th>Acciones</th>
           </tr>
         </thead>
@@ -56,7 +56,7 @@
             <td>{{ vehiculo.marca }}</td>
             <td>{{ vehiculo.fabricacion }}</td>
             <td>{{ vehiculo.valor_comercial }}</td>
-            <!-- <td>{{ vehiculo.impuesto }}</td> -->
+            <td>{{ vehiculo.impuesto }}</td>
             <td class="actions"> 
               <button (click)="editVehiculo(vehiculo)">Editar</button>
               <button (click)="deleteVehiculo(vehiculo.placa)" class="delete">Eliminar</button>

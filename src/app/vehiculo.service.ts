@@ -8,7 +8,7 @@ export interface Vehiculo{
   marca: string;
   fabricacion: number;
   valor_comercial: number
-  // impuesto: number;
+  impuesto: number;
 }
 
 @Injectable({
